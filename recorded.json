@@ -1,0 +1,597 @@
+{
+  "timing": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "total_vram_mib": 4096,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "size": 352,
+    "native": [
+      1080,
+      1920
+    ],
+    "iters": 200,
+    "models": {
+      "xattn": {
+        "fp16": {
+          "forward": {
+            "mean_ms": 38.93,
+            "p50_ms": 29.84,
+            "p95_ms": 74.37,
+            "fps": 25.7,
+            "peak_vram_mib": 87.9
+          },
+          "pipeline": {
+            "mean_ms": 51.82,
+            "p50_ms": 46.78,
+            "p95_ms": 81.23,
+            "fps": 19.3
+          }
+        },
+        "fp32": {
+          "forward": {
+            "mean_ms": 53.27,
+            "p50_ms": 53.61,
+            "p95_ms": 81.5,
+            "fps": 18.8,
+            "peak_vram_mib": 162.0
+          },
+          "pipeline": {
+            "mean_ms": 47.06,
+            "p50_ms": 42.23,
+            "p95_ms": 75.36,
+            "fps": 21.2
+          }
+        }
+      },
+      "unet_r34": {
+        "fp16": {
+          "forward": {
+            "mean_ms": 19.21,
+            "p50_ms": 19.98,
+            "p95_ms": 27.22,
+            "fps": 52.0,
+            "peak_vram_mib": 86.7
+          },
+          "pipeline": {
+            "mean_ms": 40.8,
+            "p50_ms": 38.68,
+            "p95_ms": 53.37,
+            "fps": 24.5
+          }
+        },
+        "fp32": {
+          "forward": {
+            "mean_ms": 12.89,
+            "p50_ms": 11.46,
+            "p95_ms": 22.24,
+            "fps": 77.6,
+            "peak_vram_mib": 150.1
+          },
+          "pipeline": {
+            "mean_ms": 39.95,
+            "p50_ms": 38.97,
+            "p95_ms": 52.83,
+            "fps": 25.0
+          }
+        }
+      },
+      "segformer_b2": {
+        "fp16": {
+          "forward": {
+            "mean_ms": 37.36,
+            "p50_ms": 36.12,
+            "p95_ms": 52.9,
+            "fps": 26.8,
+            "peak_vram_mib": 100.6
+          },
+          "pipeline": {
+            "mean_ms": 397.54,
+            "p50_ms": 394.86,
+            "p95_ms": 519.55,
+            "fps": 2.5
+          }
+        },
+        "fp32": {
+          "forward": {
+            "mean_ms": 60.03,
+            "p50_ms": 60.98,
+            "p95_ms": 83.95,
+            "fps": 16.7,
+            "peak_vram_mib": 192.0
+          },
+          "pipeline": {
+            "mean_ms": 518.23,
+            "p50_ms": 521.0,
+            "p95_ms": 596.35,
+            "fps": 1.9
+          }
+        }
+      },
+      "fpn_pvtv2b2": {
+        "fp16": {
+          "forward": {
+            "mean_ms": 36.27,
+            "p50_ms": 35.68,
+            "p95_ms": 64.46,
+            "fps": 27.6,
+            "peak_vram_mib": 87.5
+          },
+          "pipeline": {
+            "mean_ms": 65.93,
+            "p50_ms": 55.71,
+            "p95_ms": 116.08,
+            "fps": 15.2
+          }
+        },
+        "fp32": {
+          "forward": {
+            "mean_ms": 48.69,
+            "p50_ms": 53.49,
+            "p95_ms": 82.49,
+            "fps": 20.5,
+            "peak_vram_mib": 168.2
+          },
+          "pipeline": {
+            "mean_ms": 70.34,
+            "p50_ms": 62.81,
+            "p95_ms": 117.34,
+            "fps": 14.2
+          }
+        }
+      }
+    },
+    "pipeline_iters": 50
+  },
+  "blur": {
+    "model": "xattn",
+    "rule": {
+      "tau": 0.995,
+      "area": 1
+    },
+    "n_pos": 798,
+    "n_neg": 2000,
+    "full": false,
+    "conditions": {
+      "sharp": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.99,
+          "dice": 0.8982
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 1.0,
+          "dice": 0.9089
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.8474,
+          "dice": 0.7267
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.7602,
+          "dice": 0.6736
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.9833,
+          "dice": 0.8713
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0405,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0355,
+          "dice": null
+        },
+        "_pos_detection": 0.8659,
+        "_fa_neg_polypgen": 0.0405,
+        "_fa_neg_hyperkvasir": 0.0355
+      },
+      "linear_L5": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.97,
+          "dice": 0.8748
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 1.0,
+          "dice": 0.8924
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.8211,
+          "dice": 0.7
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.6888,
+          "dice": 0.5973
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.9833,
+          "dice": 0.8657
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0346,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0233,
+          "dice": null
+        },
+        "_pos_detection": 0.8333,
+        "_fa_neg_polypgen": 0.0346,
+        "_fa_neg_hyperkvasir": 0.0233
+      },
+      "linear_L9": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.96,
+          "dice": 0.843
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.9677,
+          "dice": 0.8814
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.7921,
+          "dice": 0.672
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.5663,
+          "dice": 0.4937
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.9667,
+          "dice": 0.845
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0296,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0135,
+          "dice": null
+        },
+        "_pos_detection": 0.7845,
+        "_fa_neg_polypgen": 0.0296,
+        "_fa_neg_hyperkvasir": 0.0135
+      },
+      "linear_L15": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.85,
+          "dice": 0.7386
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.9032,
+          "dice": 0.8051
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.6895,
+          "dice": 0.588
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.3929,
+          "dice": 0.3468
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.9333,
+          "dice": 0.8085
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0262,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0098,
+          "dice": null
+        },
+        "_pos_detection": 0.6717,
+        "_fa_neg_polypgen": 0.0262,
+        "_fa_neg_hyperkvasir": 0.0098
+      },
+      "linear_L21": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.76,
+          "dice": 0.6427
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.8065,
+          "dice": 0.7056
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.5395,
+          "dice": 0.4507
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.2449,
+          "dice": 0.2104
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.6833,
+          "dice": 0.6061
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0211,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0061,
+          "dice": null
+        },
+        "_pos_detection": 0.5263,
+        "_fa_neg_polypgen": 0.0211,
+        "_fa_neg_hyperkvasir": 0.0061
+      },
+      "linear_L31": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.5,
+          "dice": 0.3934
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.6774,
+          "dice": 0.5819
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.3237,
+          "dice": 0.2553
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.1429,
+          "dice": 0.1247
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.3833,
+          "dice": 0.3229
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0127,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0049,
+          "dice": null
+        },
+        "_pos_detection": 0.3333,
+        "_fa_neg_polypgen": 0.0127,
+        "_fa_neg_hyperkvasir": 0.0049
+      },
+      "defocus_L5": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.96,
+          "dice": 0.8514
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.9677,
+          "dice": 0.8681
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.8079,
+          "dice": 0.6884
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.5867,
+          "dice": 0.523
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.9833,
+          "dice": 0.8645
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0312,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.011,
+          "dice": null
+        },
+        "_pos_detection": 0.7982,
+        "_fa_neg_polypgen": 0.0312,
+        "_fa_neg_hyperkvasir": 0.011
+      },
+      "defocus_L9": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.88,
+          "dice": 0.7596
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.8871,
+          "dice": 0.8064
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.7184,
+          "dice": 0.612
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.4031,
+          "dice": 0.3599
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.95,
+          "dice": 0.8308
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0203,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0086,
+          "dice": null
+        },
+        "_pos_detection": 0.6917,
+        "_fa_neg_polypgen": 0.0203,
+        "_fa_neg_hyperkvasir": 0.0086
+      },
+      "defocus_L15": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.77,
+          "dice": 0.6371
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.7581,
+          "dice": 0.658
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.6,
+          "dice": 0.5058
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.2398,
+          "dice": 0.2163
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.7167,
+          "dice": 0.6497
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0203,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0074,
+          "dice": null
+        },
+        "_pos_detection": 0.5539,
+        "_fa_neg_polypgen": 0.0203,
+        "_fa_neg_hyperkvasir": 0.0074
+      },
+      "defocus_L21": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.54,
+          "dice": 0.4481
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.629,
+          "dice": 0.5462
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.3974,
+          "dice": 0.3216
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.1531,
+          "dice": 0.133
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.3,
+          "dice": 0.261
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0152,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0061,
+          "dice": null
+        },
+        "_pos_detection": 0.3659,
+        "_fa_neg_polypgen": 0.0152,
+        "_fa_neg_hyperkvasir": 0.0061
+      },
+      "defocus_L31": {
+        "test_kvasir": {
+          "n": 100,
+          "rate": 0.25,
+          "dice": 0.207
+        },
+        "test_clinicdb": {
+          "n": 62,
+          "rate": 0.3871,
+          "dice": 0.3077
+        },
+        "test_colondb": {
+          "n": 380,
+          "rate": 0.2263,
+          "dice": 0.1571
+        },
+        "test_etis": {
+          "n": 196,
+          "rate": 0.0969,
+          "dice": 0.0813
+        },
+        "test_cvc300": {
+          "n": 60,
+          "rate": 0.0833,
+          "dice": 0.0555
+        },
+        "neg_polypgen": {
+          "n": 1184,
+          "rate": 0.0093,
+          "dice": null
+        },
+        "neg_hyperkvasir": {
+          "n": 816,
+          "rate": 0.0037,
+          "dice": null
+        },
+        "_pos_detection": 0.1992,
+        "_fa_neg_polypgen": 0.0093,
+        "_fa_neg_hyperkvasir": 0.0037
+      }
+    }
+  }
+}
