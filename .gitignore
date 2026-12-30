@@ -10,3 +10,6 @@
 !/compare_models.py
 !/test_compare_models.py
 !/model_scores.csv
+!/BLUR.md
+!/blur_by_dataset.py
+!/test_blur_by_dataset.py
