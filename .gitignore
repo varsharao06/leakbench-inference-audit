@@ -6,3 +6,7 @@
 !/test_review.py
 !/benchmark.py
 !/requirements.txt
+!/COMPARISON.md
+!/compare_models.py
+!/test_compare_models.py
+!/model_scores.csv
